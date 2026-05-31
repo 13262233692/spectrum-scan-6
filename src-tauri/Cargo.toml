@@ -1,0 +1,53 @@
+[package]
+name = "spectrum-scan"
+version = "0.1.0"
+description = "SDR Spectrum Scanner - Software Defined Radio Spectrum Analysis Tool"
+authors = ["SpectrumScan Team"]
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "spectrum_scan_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+num-complex = "0.4"
+num-integer = "0.1"
+rustfft = "6"
+cpal = "0.15"
+hound = "3"
+crossbeam = "0.8"
+crossbeam-channel = "0.5"
+parking_lot = "0.12"
+byteorder = "1"
+tokio = { version = "1", features = ["full"] }
+futures = "0.3"
+thiserror = "1"
+log = "0.4"
+env_logger = "0.11"
+rand = "0.8"
+dirs = "5"
+chrono = "0.4"
+
+[features]
+default = []
+soapysdr = ["dep:soapysdr"]
+
+[dependencies.soapysdr]
+version = "0.4"
+optional = true
+default-features = false
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
